@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+// App.js
+import React from 'react';
+import { Provider, useDispatch } from 'react-redux';
+import { store, setFilter } from './store';
+import AddTask from './AddTask';
+import ListTask from './ListTask';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const AppContent = () => {
+    const dispatch = useDispatch();
+    return (
+        <div style={{ textAlign: 'center', backgroundColor: '#ADD8E6' }}>
+            <h1 style={{ fontWeight: 'bold' }}>ToDo App</h1>
+            <AddTask />
+            <button style={{ backgroundColor: '#4CAF50', color: 'white', margin: '5px' }} onClick={() => dispatch(setFilter('DONE'))}>Done</button>
+            <button style={{ backgroundColor: '#4CAF50', color: 'white', margin: '5px' }} onClick={() => dispatch(setFilter('NOT_DONE'))}>Not Done</button>
+            <ListTask />
+        </div>
+    );
+};
+
+const App = () => {
+    return (
+        <Provider store={store}>
+            <AppContent />
+        </Provider>
+    );
+};
 
 export default App;
